@@ -14,8 +14,8 @@ class FrontendInterface {
      * @since 1.0.0
      */
     public function __construct() {
-        add_action( 'wp_head', array( $this, 'add_meta_tags') );
-            add_action( 'wp_head', array( $this, 'frontend_instyles') );
+        add_action( 'wp_head', array( $this, 'page_meta_tags') );
+        add_action( 'wp_head', array( $this, 'frontend_instyles') );
     }
 
     public function getFirst45Words($content) {
@@ -32,6 +32,7 @@ class FrontendInterface {
         
         return wp_kses_post( normalize_whitespace( wp_strip_all_tags( $excerpt, true ) ));
     }
+
     /**
      * Adds Open Graph and Twitter metadata tags to the document head.
      * * Specifically targets single post views to ensure social platforms 
@@ -39,22 +40,22 @@ class FrontendInterface {
      * * @since 1.0.0
      * @return void
      */
-    public function add_meta_tags() {
+    public function page_meta_tags() {
         if (is_single()) {
             global $post;
 
             $content = get_post_field( 'post_content', $post->ID );
             $excerp  = $this->getFirst45Words( $content );
-            $url     = rawurlencode( get_permalink( $post->ID ) );
+            $urlp     = rawurlencode( get_permalink( $post->ID ) );
             $title   = esc_html( get_the_title( $post->ID ) );
             $img_url = get_the_post_thumbnail_url( get_the_ID(), 'full' );
             // Essential OG tags for Facebook to identify the specific post
             echo '<meta name="generator" content="TradeswShareIntent v1.0" />' . "\n";
-            echo '<meta property="og:url" content="' . esc_url( $url ) . '" />' . "\n";
-            echo '<meta property="og:description" content="' . esc_html( $excerp ) .'" />' . "\n";
+            echo '<meta property="og:url" content="' . esc_url( $urlp ) . '" />' . "\n";
+            /* echo '<meta property="og:description" content="' . esc_html( $excerp ) .'" />' . "\n"; */
             echo '<meta property="og:type" content="article" />' . "\n";
             echo '<meta property="og:title" content="' . esc_attr( $title ) . '" />' . "\n";
-            echo '<meta property="og:image" content="' . esc_url( $img_url ) . '" />' . "\n";
+            echo '<meta property="og:image" content="' . esc_url( $img_url . '?v=' . time() ) . '" />' . "\n";
             echo '<meta name="twitter:title" content="' . esc_html( $title ) . '" />' . "\n";
             echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
             echo '<meta name="twitter:image" content="' . esc_url( $img_url ) . '" />' . "\n";
