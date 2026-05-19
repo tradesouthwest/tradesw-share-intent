@@ -42,12 +42,6 @@ class FrontendInterface {
      */
     public function add_meta_tags() {
         global $post;
-        $enabled_types = get_option( 'tradesw_selected_posttype', array( 'post' ) );
-
-        // If we aren't on the right post type, return.
-        if ( ! is_singular( $enabled_types ) || ! is_main_query() || ! in_the_loop() ) {
-            return;
-        }
 
             //$content = get_post_field( 'post_content', $post->ID );
             //$excerp  = $this->getFirst45Words( $content );
