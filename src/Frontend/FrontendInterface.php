@@ -10,7 +10,7 @@ class FrontendInterface {
     /**
      * Constructor.
      * * Initialized hooks for metadata injection into the site head.
-     *
+     * 
      * @since 1.0.0
      */
     public function __construct() {
@@ -18,6 +18,9 @@ class FrontendInterface {
         add_action( 'wp_head', array( $this, 'frontend_instyles') );
     }
 
+    /**
+     *  * Only use if you want to add a meta description
+     */
     public function getFirst45Words($content) {
         // Split the content into an array of words
         $words = explode(' ', $content);
