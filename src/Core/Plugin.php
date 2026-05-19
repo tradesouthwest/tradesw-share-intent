@@ -80,7 +80,7 @@ class Plugin {
      */
     public static function activate() {
         //$manager = new UtilsManager();
-        //$manager->create_table();
+        return false;
     }
 
     /**
@@ -89,6 +89,6 @@ class Plugin {
      */
     public static function deactivate() {
         // No action needed on deactivation for this version.
-        // We will not drop the table to preserve user data.
+        return false;
     }
 } 

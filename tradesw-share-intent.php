@@ -3,7 +3,7 @@
  * Plugin Name:       Tradesw Share Intent
  * Plugin URI:        https://github.com/tradesouthwest/tradesw-share-intent
  * Description:       Adds social share buttons to bottom of posts
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 4.9.15
  * Requires PHP:      7.4
  * Requires CP:       1.3
@@ -18,7 +18,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 // Define plugin constants.
-define( 'TSW_SHARE_INTENT_VERSION', '1.0' );
+define( 'TSW_SHARE_INTENT_VERSION', '1.0.2' );
 // This gets the absolute path to the main plugin directory.
 define( 'TSW_SHARE_INTENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TSW_SHARE_INTENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
