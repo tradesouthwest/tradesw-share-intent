@@ -55,10 +55,10 @@ class FrontendInterface {
             echo '<meta name="generator" content="TradeswShareIntent v1.0.0" />' . "\n";
             echo '<meta property="og:url" content="' . esc_url( $url ) . '" />' . "\n";
             echo '<meta property="og:type" content="article" />' . "\n";
+            //echo '<meta name="description" property="og:description" content="' . esc_html( $excerp ) ) . '" />' . "\n";
             echo '<meta property="og:title" content="' . esc_attr( $title ) . '" />' . "\n";
-            echo '<meta property="og:image" content="' . esc_url( $img_url . '?v=' . time() ) . '" />' . "\n";
+            echo '<meta property="og:image" content="' . esc_attr( $img_url . '?v=' . time() ) . '" />' . "\n";
             echo '<meta name="twitter:title" content="' . esc_html( $title ) . '" />' . "\n";
-            echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
             echo '<meta name="twitter:image" content="' . esc_url( $img_url ) . '" />' . "\n";
     }
 

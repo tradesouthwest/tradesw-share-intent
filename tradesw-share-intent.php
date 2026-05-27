@@ -54,7 +54,8 @@ if ( function_exists( 'spl_autoload_register' ) ) {
     // This will now work because the function is in the global scope
     spl_autoload_register( 'tradesw_share_intent_eight_autoloader' ); 
 }
-
+remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+remove_action( 'wp_head', 'wp_oembed_add_host_js' );
 /**
  * Main plugin function to retrieve the singleton instance.
  * We use a function instead of a direct class call to make it more accessible.
