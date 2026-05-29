@@ -55,6 +55,7 @@ function blog_over_child_remove_seo_tags() {
 add_action( 'after_setup_theme', 'blog_over_child_remove_seo_tags', 11 ); 
 </code>
 
+<hr>
 
 - And if your theme does not support svgs (which is rare now days):
 
