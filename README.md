@@ -36,15 +36,14 @@ This plugin is hard coded with most modern used metadata. We do this to save mes
 <meta name="twitter:image" content="https://tradesnet.us/wp-content/uploads/2026/05/Russian-ICBM-Sarmat.webp" />
 
 ```
+
 ### Upgrade Notice
 
 If you find your theme has (duplicate) metadata tags in the head, be sure to comment out the ones you do not need in the file `src/Frontend/FrontendInterface.php` around line 35.
-```
 
 - And to deal with duplicate tags programatically, check your theme or other plugins that may have added meta tags to the head, you can add something like this to you themes child theme `functions.php` file:
 
-```
-
+<code>
 /**
  * Check if meta tags are set from parent theme and remove action.
  * @since 1.0.1
@@ -54,7 +53,7 @@ function blog_over_child_remove_seo_tags() {
     remove_action( 'wp_head', 'blog_over_seo_meta_tags', 5 );
 }
 add_action( 'after_setup_theme', 'blog_over_child_remove_seo_tags', 11 ); 
-```
+</code>
 
 - And if your theme does not support svgs (which is rare now days):
 
