@@ -40,9 +40,11 @@ This plugin is hard coded with most modern used metadata. We do this to save mes
 
 If you find your theme has (duplicate) metadata tags in the head, be sure to comment out the ones you do not need in the file `src/Frontend/FrontendInterface.php` around line 35.
 ```
-#### And to deal with duplicate tags programatically, check your theme or other plugins that may have added meta tags to the head, you can add something like this to you themes child theme `functions.php` file:
+
+- And to deal with duplicate tags programatically, check your theme or other plugins that may have added meta tags to the head, you can add something like this to you themes child theme `functions.php` file:
 
 ```
+
 /**
  * Check if meta tags are set from parent theme and remove action.
  * @since 1.0.1
@@ -53,7 +55,8 @@ function blog_over_child_remove_seo_tags() {
 }
 add_action( 'after_setup_theme', 'blog_over_child_remove_seo_tags', 11 ); 
 ```
-#### And if your theme does not support svgs (which is rare now days):
+
+- And if your theme does not support svgs (which is rare now days):
 
 ```
 function tradesw_share_intent_add_mime_types($mimes) {
@@ -62,4 +65,5 @@ function tradesw_share_intent_add_mime_types($mimes) {
 }
 add_filter('upload_mimes', 'cc_mime_types');
 ```
+
 https://blog.cogitactive.com/website/enabling-wordpress-svg-safely/ 
