@@ -26,8 +26,7 @@ This plugin is hard coded with most modern used metadata. We do this to save mes
 ### The following meta tags will be added to your themes head:
 
 ```
-<meta property="og:url" content="http://https%3A%2F%2Ftradesnet.us%2Fnew-test-post%2F" />
-<meta property="og:url" content="Gets url of post" />
+<meta property="og:url" content="https://tradesnet.us/new-test-post/" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="New test post" />
 <meta property="og:image" content="gets url of featured image" />
